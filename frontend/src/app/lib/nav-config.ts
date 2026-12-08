@@ -105,11 +105,39 @@ export const NAV: NavGroup[] = [
       { path: '/voice', hasDemo: true, title: 'Voice', docPath: '/angular/ag2/voice', summary: 'Voice page, verbatim.', status: 'working' },
       { path: '/clf-css', hasDemo: true, title: 'CSS Customization', docPath: '/angular/ag2/custom-look-and-feel/css', summary: 'CSS Customization page, verbatim.', status: 'working' },
       { path: '/clf-slots', hasDemo: true, title: 'Slots', docPath: '/angular/ag2/custom-look-and-feel/slots', summary: 'Slots page, verbatim.', status: 'working' },
-      { path: '/clf-headless-ui', hasDemo: true, title: 'Headless UI', docPath: '/angular/ag2/custom-look-and-feel/headless-ui', summary: 'Headless UI page, verbatim.', status: 'working' },
+      { path: '/clf-headless-ui', hasDemo: true, title: 'Headless UI', docPath: '/angular/ag2/custom-look-and-feel/headless-ui', summary: 'Headless UI page, verbatim.', status: 'broken' },
       { path: '/threads-drawer', hasDemo: true, title: 'Threads Drawer', docPath: '/angular/ag2/prebuilt-components/copilot-threads-drawer', summary: 'Threads Drawer page, verbatim.', status: 'working' },
       { path: '/headless-threads', hasDemo: true, title: 'Headless Threads', docPath: '/angular/ag2/headless-threads', summary: 'Headless Threads page, verbatim.', status: 'working' },
       { path: '/inspector', hasDemo: true, title: 'Inspector', docPath: '/angular/ag2/inspector', summary: 'Inspector page, verbatim.', status: 'working' },
       { path: '/auth', hasDemo: true, title: 'Authentication', docPath: '/angular/ag2/auth', summary: 'Authentication page, verbatim.', status: 'working' },
+    ],
+  },
+  // HARNESS: Frontend Tools + Generative UI pages (pages/demos-genui.ts). Statuses: assignment.json.
+  {
+    title: 'Frontend tools and generative UI',
+    routes: [
+      { path: '/frontend-tools', hasDemo: true, title: 'Frontend Tools', docPath: '/angular/ag2/frontend-tools', summary: 'registerFrontendTool change_background.', status: 'working' },
+      { path: '/gen-ui-tool-based', hasDemo: true, title: 'Components as Tools', docPath: '/angular/ag2/generative-ui/tool-based', summary: 'Components as Tools page, verbatim.', status: 'working' },
+      { path: '/gen-ui-tool-rendering', hasDemo: true, title: 'Tool Call Rendering', docPath: '/angular/ag2/generative-ui/tool-rendering', summary: 'Tool Call Rendering page, verbatim.', status: 'working' },
+      { path: '/a2ui', hasDemo: true, title: 'A2UI', docPath: '/angular/ag2/generative-ui/a2ui', summary: 'A2UI page, verbatim (doc-verbatim/a2ui/).', status: 'broken' },
+      { path: '/mcp-apps', hasDemo: true, title: 'MCP Apps', docPath: '/angular/ag2/generative-ui/mcp-apps', summary: 'MCP Apps page, verbatim.', status: 'broken' },
+      { path: '/open-generative-ui', hasDemo: true, title: 'Open Generative UI', docPath: '/angular/ag2/generative-ui/open-generative-ui', summary: 'Open Generative UI page, verbatim.', status: 'broken' },
+    ],
+  },
+  // HARNESS: Declarative > Components and surfaces (AG2 sidebar, Angular tab; the Angular sidebar lists only A2UI
+  // under Declarative). Code in frontend-genui/. Statuses: assignment.json.
+  {
+    title: 'Components and surfaces',
+    routes: [
+      { path: '/components', hasDemo: true, title: 'Components and surfaces', docPath: '/ag2/generative-ui/components', summary: 'Components and surfaces page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-surfaces', hasDemo: true, title: 'Surfaces', docPath: '/ag2/generative-ui/components/surfaces', summary: 'Surfaces page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-catalogs', hasDemo: true, title: 'Catalogs', docPath: '/ag2/generative-ui/components/catalogs', summary: 'Catalogs page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-standard-catalog', hasDemo: true, title: 'Standard catalog', docPath: '/ag2/generative-ui/components/standard-catalog', summary: 'Standard catalog page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-state-actions', hasDemo: true, title: 'State and actions', docPath: '/ag2/generative-ui/components/state-and-actions', summary: 'State and actions page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-theming', hasDemo: true, title: 'Theming', docPath: '/ag2/generative-ui/components/theming', summary: 'Theming page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-transports', hasDemo: true, title: 'Transports', docPath: '/ag2/generative-ui/components/transports', summary: 'Transports page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-markdown-mode', hasDemo: true, title: 'Markdown mode', docPath: '/ag2/generative-ui/components/markdown-mode', summary: 'Markdown mode page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-from-a2ui', hasDemo: true, title: 'Adopt from A2UI', docPath: '/ag2/generative-ui/components/from-a2ui', summary: 'Adopt from A2UI page, Angular tab, verbatim.', status: 'working' },
     ],
   },
 ];

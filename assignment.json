@@ -250,18 +250,15 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Note: the page's catalog is never defined; the harness uses basicCatalog from the Copilot Runtime page (not yet probed)."
+   "status": "❌",
+   "findings": [
+    8
    ],
-   "probed": false,
-   "links": [
-    {
-     "clip": "AG2-angular-13-A2ui",
-     "loom": null
-    }
-   ]
+   "notes": [
+    "Issue: catalog: productCatalog is never defined (nor the flight renderers, dynamicString, AcmeBadge, PanelComponent), so A2UI stays off; probed 2026-12-08, the agent answers in text (2 of 2)."
+   ],
+   "probed": true,
+   "links": []
   },
   {
    "id": "mcp-apps",
@@ -453,6 +450,150 @@
    "findings": [],
    "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
    "probed": false,
+   "links": []
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: tested on the page's own path \"Already have CopilotKit running? Do step 3 only\" with the quickstart AG2 agent (owner's instruction: AG2 agent and runtime, not the Try it's built-in agent). The page names only the built-in agent and LangChain (CopilotKitMiddleware); the AG2 agent needs no change (AGUIStream forwards the run's tools and context).",
+    "In the AG2 sidebar (Generative UI > Declarative > Components and surfaces) with an Angular tab; the Angular sidebar lists only A2UI under Declarative.",
+    "Probes 2026-12-08: with the page's Try it prompt the AG2 agent asked for the plan details in text (2 of 2); with the plan figures added the table rendered (4 of 4). Clip prompt CHANGED accordingly (minor note)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: shopUI comes from the Catalogs page; ProductRow, Product and MyFallback are never defined (ADDED)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: runtimeUrl \"/api/copilotkit\" changed to the AG2 runtime; providers shown as a fragment."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: provideCopilotKit is not imported in the snippet.",
+    "Clip prompt: the Try it prompt plus the plan details (the AG2 agent asks for them otherwise)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-state-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: works once the two shopUI blocks are merged; CartStore and the imports are not shown (ADDED)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: \"Your agent must use the tools and the context entries of the run\" names only the built-in agent and LangChain; the AG2 agent works unchanged.",
+    "Clip prompt: the Try it prompt plus the plan details (the AG2 agent asks for them otherwise)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ag2/generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: the Airport and Arrow renderers are not shown on the page (ADDED)."
+   ],
+   "probed": true,
    "links": []
   }
  ]

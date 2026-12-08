@@ -64,12 +64,16 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8194 | page agents group C: shared state, HITL, WebMCP, sub-agents |
 | copilotkit-ag2-angular (`ag2/angular`) | 4310 | frontend (ng serve) |
 |  | 4311 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4312 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8410 | Copilot Runtime (frontend/server.ts), /threads mount |
 |  | 8411 | agent server (backend/agent_server.py, AG2) |
+|  | 8412 | frontend-genui/ag2-server.ts (HttpAgent on the AG2 agent) for the Components and surfaces pages |
 | copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
 |  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4322 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
 |  | 8421 | agent server (backend/agent_server.py, Agno) |
+|  | 8422 | frontend-genui/agno-server.ts (HttpAgent on the Agno agent) for the Components and surfaces pages |
 | copilotkit-google-adk-vue (`google-adk/vue`) | 5150 | frontend (Vite) |
 |  | 8500 | runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix) |
 |  | 8501 | ADK quickstart agent (backend/main.py) |
@@ -195,3 +199,19 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-claude-sdk-python-vue (`claude-sdk-python/vue`) | 5200 | frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581 |
 |  | 8580 | Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes |
 |  | 8581 | Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+| copilotkit-agent-spec-react (`agent-spec/react`) | 3390 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
+|  | 8590 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+| copilotkit-agent-spec-vue (`agent-spec/vue`) | 5210 | frontend (Vite; doc: 5173) |
+|  | 8600 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route; doc: 8200, via PORT) |
+|  | 8601 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+|  | 8602 | per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit) |
+| copilotkit-agent-spec-angular (`agent-spec/angular`) | 4380 | frontend (ng serve; doc: 4200) |
+|  | 8610 | Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path |
+|  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+| copilotkit-deepagents-angular (`deepagents/angular`) | 4390 | frontend (ng serve) |
+|  | 4391 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4392 | ng serve for frontend-genui/ (Components and surfaces pages) |
+|  | 8620 | Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount |
+|  | 8621 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
+|  | 8622 | frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5) |
+|  | 8623 | frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6) |

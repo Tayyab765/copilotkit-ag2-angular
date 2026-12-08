@@ -6,6 +6,8 @@
 #   4310 ng serve (doc: 4200)
 #   4311 ng serve for frontend-headless/ (Headless UI page only: a package mismatch can break its compile,
 #        FINDINGS.md #7, so it runs apart and the other pages still build)
+#   4312 ng serve for frontend-genui/ (Declarative > Components and surfaces pages, one root provideGenerativeUI per page)
+#   8412 frontend-genui/ag2-server.ts: AG2 runtime (HttpAgent on :8411/default) for those pages
 # Keys: backend/.env (OPENAI_API_KEY), frontend/.env.intelligence (CPK_INTELLIGENCE_API_KEY); see .env.example.
 cd "$(dirname "$0")"
 mkdir -p logs
@@ -20,4 +22,7 @@ done
 (cd frontend && npx tsx server.ts > ../logs/runtime-8410.log 2>&1) &
 (cd frontend && npm start > ../logs/angular-4310.log 2>&1) &
 (cd frontend-headless && npm start > ../logs/angular-headless-4311.log 2>&1) &  # HARNESS: isolated Headless UI app
+# HARNESS: Components and surfaces pages (AG2 runtime, latest @copilotkit/runtime; own Angular app).
+(cd frontend-genui && npx tsx ag2-server.ts > ../logs/genui-runtime-8412.log 2>&1) &
+(cd frontend-genui && npm start > ../logs/angular-genui-4312.log 2>&1) &
 wait

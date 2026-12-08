@@ -21,12 +21,15 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - Ports (never 3000 / 8000):
   - **4310**: frontend (ng serve)
   - **4311**: ng serve for frontend-headless/ (Headless UI page only)
+  - **4312**: ng serve for frontend-genui/ (Components and surfaces pages)
   - **8410**: Copilot Runtime (frontend/server.ts), /threads mount
   - **8411**: agent server (backend/agent_server.py, AG2)
+  - **8412**: frontend-genui/ag2-server.ts (HttpAgent on the AG2 agent) for the Components and surfaces pages
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8410); the browser posts to it across origins.
 - Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.
 - The Headless UI page runs alone in `frontend-headless/` (4311), so a compile error in its verbatim code can't break the other pages.
+- The Declarative > Components and surfaces pages (AG2 sidebar, Angular tab, docs.copilotkit.ai/ag2/generative-ui/components*) run in `frontend-genui/` (4312): each page needs its own root `provideGenerativeUI`, so `src/main.ts` bootstraps the page named by the URL with that page's own app.config.ts. All of them use the quickstart AG2 agent through `ag2-server.ts` (8412), not the Try it's built-in agent (owner's instruction).
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).
 - `ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.

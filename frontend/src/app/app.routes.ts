@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import { provideCopilotKit } from '@copilotkit/angular';
-import { basicCatalog } from '@copilotkit/angular/a2ui'; // ADDED: A2UI route catalog (the page's productCatalog is never defined)
 
 import { AppChrome } from './components/app-chrome';
 import { appConfig as mcpAppsConfig } from './features/mcp-apps/app.config'; // HARNESS: MCP Apps page provider, route-scoped
@@ -36,21 +34,23 @@ export const routes: Routes = [
   { path: 'frontend-tools/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.FrontendToolsDemo) },
   { path: 'gen-ui-tool-based/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolBasedDemo) },
   { path: 'gen-ui-tool-rendering/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolRenderingDemo) },
-  {
-    path: 'a2ui/demo',
-    loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo),
-    // ADDED: A2UI page only. Its `catalog: productCatalog` is never defined (doc-verbatim/a2ui/); the
-    // Copilot Runtime page's `a2ui: { catalog: basicCatalog }` is used instead, with the page's own
-    // `recovery` options. Route-scoped, so no other page gets a catalog the doc never gives it.
-    providers: [
-      provideCopilotKit({
-        runtimeUrl: 'http://localhost:8410/api/copilotkit', // CHANGED: runtime port 8410 (doc: /api/copilotkit, same origin)
-        a2ui: { catalog: basicCatalog, recovery: { showAfterMs: 2_000, showAfterAttempts: 2 } },
-      }),
-    ],
-  },
+  // A2UI page: no route provider. The page's `a2ui: { catalog: productCatalog, recovery }` can't compile
+  // (productCatalog is never defined; verbatim in doc-verbatim/a2ui/, FINDINGS.md #8), so the route runs the
+  // root provider, which carries the page's `recovery` options and no catalog: what a reader gets.
+  { path: 'a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
   { path: 'mcp-apps/demo', providers: mcpAppsConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.McpAppsDemo) },
   { path: 'open-generative-ui/demo', providers: openGenUiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.OpenGenerativeUiDemo) },
+  // HARNESS: Declarative > Components and surfaces pages run in frontend-genui/ (ng serve :4312), one root
+  // provideGenerativeUI per page; these routes only forward there.
+  { path: 'components/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-surfaces/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-catalogs/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-standard-catalog/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-state-actions/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-theming/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-transports/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-markdown-mode/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-from-a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
   {
     path: 'ide',
     loadComponent: () =>
@@ -98,9 +98,19 @@ export const routes: Routes = [
       { path: 'frontend-tools', loadComponent: () => import('./pages/doc-view'), data: { title: 'Frontend Tools', docPath: 'frontend-tools', demo: '/frontend-tools/demo', sources: ['src/app/features/tools/tool-feature-model.ts', 'src/app/features/tools/frontend-tools-chat.component.ts'] } },
       { path: 'gen-ui-tool-based', loadComponent: () => import('./pages/doc-view'), data: { title: 'Components as Tools', docPath: 'generative-ui/tool-based', demo: '/gen-ui-tool-based/demo', sources: ['src/app/features/gen-ui-tool-based/incident-card.component.ts', 'src/app/features/gen-ui-tool-based/tool-based-chat.component.ts'] } },
       { path: 'gen-ui-tool-rendering', loadComponent: () => import('./pages/doc-view'), data: { title: 'Tool Call Rendering', docPath: 'generative-ui/tool-rendering', demo: '/gen-ui-tool-rendering/demo', sources: ['src/app/features/gen-ui-tool-rendering/weather-card.component.ts', 'src/app/features/gen-ui-tool-rendering/tool-rendering-chat.component.ts'] } },
-      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['src/app/features/a2ui/a2ui-chat.component.ts'] } },
+      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['doc-verbatim/a2ui/a2ui-definitions.ts', 'doc-verbatim/a2ui/app.config.ts', 'doc-verbatim/a2ui/a2ui-catalog.ts', 'src/styles.css', 'src/app/features/a2ui/a2ui-chat.component.ts'] } },
       { path: 'mcp-apps', loadComponent: () => import('./pages/doc-view'), data: { title: 'MCP Apps', docPath: 'generative-ui/mcp-apps', demo: '/mcp-apps/demo', sources: ['src/app/features/mcp-apps/app.config.ts'] } },
       { path: 'open-generative-ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Open Generative UI', docPath: 'generative-ui/open-generative-ui', demo: '/open-generative-ui/demo', sources: ['src/app/features/open-generative-ui/app.config.ts'] } },
+      // HARNESS: Components and surfaces pages (AG2 sidebar, docs.copilotkit.ai/ag2/..., Angular tab), code in frontend-genui/.
+      { path: 'components', loadComponent: () => import('./pages/doc-view'), data: { title: 'Components and surfaces', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components', demo: '/components/demo', sources: ['../frontend-genui/src/app/pages/components/app.config.ts', '../frontend-genui/src/app/pages/components/app.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-surfaces', loadComponent: () => import('./pages/doc-view'), data: { title: 'Surfaces', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/surfaces', demo: '/components-surfaces/demo', sources: ['../frontend-genui/src/app/pages/surfaces/featured-products.component.ts', '../frontend-genui/src/app/pages/surfaces/app.config.ts', '../frontend-genui/src/app/pages/surfaces/product-row.component.ts', '../frontend-genui/src/app/pages/surfaces/app.ts'] } },
+      { path: 'components-catalogs', loadComponent: () => import('./pages/doc-view'), data: { title: 'Catalogs', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/catalogs', demo: '/components-catalogs/demo', sources: ['../frontend-genui/src/app/pages/catalogs/shop-ui.ts', '../frontend-genui/src/app/pages/catalogs/app.config.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-standard-catalog', loadComponent: () => import('./pages/doc-view'), data: { title: 'Standard catalog', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/standard-catalog', demo: '/components-standard-catalog/demo', sources: ['../frontend-genui/src/app/pages/standard-catalog/app.config.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-state-actions', loadComponent: () => import('./pages/doc-view'), data: { title: 'State and actions', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/state-and-actions', demo: '/components-state-actions/demo', sources: ['../frontend-genui/src/app/pages/state-and-actions/shop-ui.ts', '../frontend-genui/src/app/pages/state-and-actions/product-card.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart-state.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart-actions.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart.store.ts', '../frontend-genui/src/app/pages/state-and-actions/app.ts'] } },
+      { path: 'components-theming', loadComponent: () => import('./pages/doc-view'), data: { title: 'Theming', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/theming', demo: '/components-theming/demo', sources: ['../frontend-genui/src/app/pages/theming/app.config.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-transports', loadComponent: () => import('./pages/doc-view'), data: { title: 'Transports', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/transports', demo: '/components-transports/demo', sources: ['../frontend-genui/src/app/pages/transports/app.config.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-markdown-mode', loadComponent: () => import('./pages/doc-view'), data: { title: 'Markdown mode', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/markdown-mode', demo: '/components-markdown-mode/demo', sources: ['../frontend-genui/src/app/pages/markdown-mode/app.config.ts', '../frontend-genui/ag2-server.ts'] } },
+      { path: 'components-from-a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Adopt from A2UI', docPath: 'https://docs.copilotkit.ai/ag2/generative-ui/components/from-a2ui', demo: '/components-from-a2ui/demo', sources: ['../frontend-genui/src/app/pages/from-a2ui/app-ui.ts', '../frontend-genui/src/app/pages/from-a2ui/app.config.ts', '../frontend-genui/src/app/pages/from-a2ui/flight-components.ts', '../frontend-genui/ag2-server.ts'] } },
       { path: 'status', loadComponent: () => import('./pages/status') },
       { path: '**', redirectTo: '' },
     ],

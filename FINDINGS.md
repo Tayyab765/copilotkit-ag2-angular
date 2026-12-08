@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/ag2 (Angular pages, plus the two framework-less Angular interrupt pages the HITL Overview links to), read from each page and built verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Nothing below has been probed in this harness yet: every page is `"probed": false` in `assignment.json`, and each **Expected:** line is what the page as published leads to, to be confirmed by the first probe run.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 (committed lockfiles) · `ag2[ag-ui,openai]` 1.4.0 (ag-ui-protocol 1.0.0), FastAPI / uvicorn, model gpt-6-luna · Node 26.7.0, npm 11, Python 3.13 (uv) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 (committed lockfiles) · `ag2[ag-ui,openai]` 1.4.0 (ag-ui-protocol 1.0.0), FastAPI / uvicorn, model gpt-6-luna · Node 26.7.0, npm 11, Python 3.13 (uv) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. Components and surfaces pages (`frontend-genui/`, AG2 sidebar, Angular tab): `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/client` 1.0.5, `@angular/core` 22.3.2, AG2 runtime `frontend-genui/ag2-server.ts`, docs read and probed 2026-12-08. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -44,10 +44,15 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Cause: `@copilotkit/angular` 0.6.0 pins `@ag-ui/client` 1.0.2, while `@copilotkit/core` (now 1.90.2) uses `@ag-ui/client` 1.0.5, so the agent type comes from two copies.
 - Harness: the page runs in its own app (`frontend-headless/`, :4311, doc install line only, unpatched) so the compile error can't take the other pages down.
 
+### [A2UI](https://docs.copilotkit.ai/angular/ag2/generative-ui/a2ui)
+**#8 The catalog the page requires is never defined.**
+- **Doc:** "A catalog is required: without one, A2UI stays off even when the runtime enables it", with `catalog: productCatalog,` in `provideCopilotKit`. `productCatalog` is never defined; the flight example's `fixedDefinitions` has no renderers (Card, Title, Airport, Arrow, AirlineBadge, PriceTag, Button) and is never turned into a catalog; its `z`, `dynamicString` and `A2UICatalogDefinitions` are not imported (`dynamicString` is not exported by `@copilotkit/angular`; in `@a2ui/web_core` it is a function, used here uncalled); the web-components catalog uses `AcmeBadge` and `PanelComponent`, never shown.
+- **Result:** the page's files don't type-check (`Cannot find name 'productCatalog'`, `'dynamicString'`, `'AcmeBadge'`; `npx tsc -p doc-verbatim/a2ui/tsconfig.json` from `frontend/`), and `ng serve` type-checks. Even the web-components catalog, which has its imports, fails with zod 4 (`npm i zod` today): `@copilotkit/angular` expects zod 3 schemas (TS2740 on `z.object`). Without a catalog the runtime's `a2ui: {}` does nothing: probed 2026-12-08 (2 runs), no A2UI surface, the agent answers in text.
+- Harness: the page's code is verbatim in `frontend/doc-verbatim/a2ui/` (its CSS in `src/styles.css`); the demo runs the root provider (the page's `recovery`, no catalog).
+
 ## Minor notes
 
 - Quickstart: "Connect the selected agent backend" is only a callout. No AG2 agent and no Angular runtime server are on the page; the agent shape is on the AG2 quickstart (`run_ag_ui.py`, `new HttpAgent({ url: "http://localhost:8000/chat" })`) and the Node listener on the standalone Angular quickstart. The Copilot Runtime guide's "For Express, NestJS, or plain Node.js HTTP variants, see the quickstart" links back to this page. The install step never adds `@ag-ui/client` (needed for `HttpAgent`).
-- A2UI: `productCatalog`, `dynamicString`, `AcmeBadge`, `PanelComponent` are never defined (kept in `doc-verbatim/a2ui/`); `basicCatalog` from the Copilot Runtime page is used on the A2UI route instead (`ADDED:`, not yet probed).
 - Voice: the "Voice backend setup" link opens the generic /voice page, whose backend is a Next.js route only; `@copilotkit/voice` has no install step, and its `openai` 5 peer-requires zod 3 (ERESOLVE next to zod 4, needs `--legacy-peer-deps`). Transcription uses the package's default OpenAI transcription model, not the chat model.
 - Threads Drawer, Headless Threads: the list needs a CopilotKit Intelligence runtime, which neither page mentions; `selectedThreadId` (Headless Threads) is never defined.
 - Prebuilt Components: the page's `AppComponent` mounts `copilot-popup` and `copilot-sidebar` together; both launchers sit on the same spot. `agentId="support"` is used without saying it must be registered.
@@ -60,5 +65,12 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Multimodal Attachments: `SampleSpec` and `MediaAgentMessage` are never defined or imported.
 - Sub-agents: links to `/angular/ag2/shared-state/streaming`, which redirects to Shared State (no streaming page).
 - In-page and "Next steps" links drop `/ag2` (e.g. `/angular/prebuilt-components`).
+
+- Components and surfaces pages (AG2 sidebar, Angular tab): "Your agent must pass the run's tools and context to its model" names only the built-in agent and LangChain (`CopilotKitMiddleware`); nothing is said for AG2. The quickstart AG2 agent works unchanged (`AGUIStream` forwards the run's tools and context). Tested on the Components page's "Do step 3 only" path with the AG2 agent, not the Try it's built-in agent (owner's instruction).
+- Components, Standard catalog, Transports: with the page's Try it prompt ("Compare the Starter, Team, and Enterprise plans in a table") the AG2 agent asked for the plan details in text on 6 of 6 runs (the Try it's agent has the "render it with generative UI" system prompt; the "Do step 3 only" path doesn't mention one). With the plan figures in the prompt the table rendered on every run; the clips use that prompt (`CHANGED:` in `autorecorder/config/pages.config.ts`).
+- Components and surfaces pages: Catalogs, Standard catalog, Markdown mode and Adopt from A2UI use `runtimeUrl: "/api/copilotkit"`, which Angular does not serve (the Try it uses `http://localhost:8200/api/copilotkit`); their providers are `providers: [...]` fragments, and Standard catalog uses `provideCopilotKit` without importing it.
+- Surfaces: `shopUI` is imported from `./shop-ui` but shown only on the Catalogs page; `ProductRow`, `Product` and `MyFallback` are never defined; the `provideGenerativeUI({...});` snippet ends with `;`, which can't stand inside the providers array.
+- State and actions: `shopUI` is split over two `createGenerativeUI` blocks (state + bind, functions + events) that must be merged into one; `CartStore` and the `z` / `createGenerativeUI` imports are never shown; `CartState` and `CartActions` are `@Component({ /* ... */ })` with no template.
+- Adopt from A2UI: the `Airport` and `Arrow` renderers are never shown, and `z` is not imported.
 
 ## Build-only

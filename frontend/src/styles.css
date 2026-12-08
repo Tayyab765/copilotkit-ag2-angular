@@ -309,18 +309,13 @@ td > code {
   width: 100%;
 }
 
-.a2ui-row > * {
-  flex: 1 1 10rem;
-  min-width: 0;
-}
-
 .a2ui-column {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-[data-testid='declarative-card'],
+[data-testid="declarative-card"],
 .a2ui-chart-card,
 .a2ui-flight-card {
   display: block;
