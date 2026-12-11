@@ -2,6 +2,10 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+152 / -75)
+
 ## 2026-12-08
 - generative-ui/a2ui: CHANGED (+1 / -1), "A LangGraph A2UI subagent" now "A LangChain A2UI subagent"; code unchanged
 - generative-ui/components (+ surfaces, catalogs, standard-catalog, state-and-actions, theming, transports, markdown-mode, from-a2ui): NEW, AG2 sidebar (docs.copilotkit.ai/ag2/...), Angular tab

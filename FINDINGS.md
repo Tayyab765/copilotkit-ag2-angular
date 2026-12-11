@@ -62,6 +62,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Components as Tools: no imports and no host component.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - WebMCP: `searchOrders` is never defined.
+- WebMCP: "Expose every tool" (page rewritten 2026-12-11) shows the `webmcp: false` example as a React-style `useFrontendTool({...})` call on the Angular page; Angular has `registerFrontendTool`. `deleteOrder` is never defined.
 - Multimodal Attachments: `SampleSpec` and `MediaAgentMessage` are never defined or imported.
 - Sub-agents: links to `/angular/ag2/shared-state/streaming`, which redirects to Shared State (no streaming page).
 - In-page and "Next steps" links drop `/ag2` (e.g. `/angular/prebuilt-components`).
