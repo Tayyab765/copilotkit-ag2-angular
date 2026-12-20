@@ -250,14 +250,14 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     8
    ],
    "notes": [
-    "Issue: catalog: productCatalog is never defined (nor the flight renderers, dynamicString, AcmeBadge, PanelComponent), so A2UI stays off; probed 2026-12-08, the agent answers in text (2 of 2)."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
-   "probed": true,
+   "probed": false,
    "links": []
   },
   {
@@ -304,12 +304,12 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "notes": [
-    "Issue: only the Angular side is shown; no AG2 agent code reads what the app writes with setState."
+    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: the agent never sees state set with agent.setState; no AG2 code shows how to read it."
    ],
    "probed": false,
    "links": []
