@@ -3,18 +3,18 @@
  * sources). Shows the doc link, the demo link, the page's Try it (lib/try-it.ts) and the verbatim source files.
  */
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { SourceCode, TryIt } from '../components/ui';
 import { TRY_IT } from '../lib/try-it';
 
 @Component({
   selector: 'app-doc-view',
-  imports: [RouterLink, SourceCode, TryIt],
+  imports: [SourceCode, TryIt],
   template: `
     <h1 class="mb-3 text-2xl font-bold">{{ data['title'] }}</h1>
     <div class="mb-6 flex gap-3 text-sm">
-      <a [routerLink]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
+      <a [href]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
       <a [href]="data['docPath'].startsWith('https://') ? data['docPath'] : 'https://docs.copilotkit.ai/angular/ag2/' + data['docPath']" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
     </div>
     @if (tryIt; as t) {

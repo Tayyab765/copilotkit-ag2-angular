@@ -133,7 +133,6 @@ export const TRY_IT: Record<string, TryItSpec> = {
     prompt: 'Show me a flight from SFO to JFK on United for $320 using one of your catalog components.',
     pass: 'the chat renders the flight with a component from your catalog.',
     fail: 'no A2UI surface renders; the agent answers in text.',
-    finding: '#8: the catalog the page requires (productCatalog) is never defined, so A2UI stays off.',
   },
   '/mcp-apps': {
     prompt: 'Open an interactive app from your MCP server for me.',

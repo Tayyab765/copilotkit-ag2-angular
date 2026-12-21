@@ -1,11 +1,9 @@
 /**
- * A2UI demo. The page's provider passes `a2ui: { catalog: productCatalog, recovery }`, but `productCatalog`
- * is never defined; `fixedDefinitions` has no renderers and is never turned into a catalog, `dynamicString`
- * is not exported by @copilotkit/angular (in @a2ui/web_core it is a function), and `AcmeBadge` /
- * `PanelComponent` are never shown. The page's files are kept verbatim in frontend/doc-verbatim/a2ui/
- * (outside src/, so `ng serve` keeps building); its styles.css block is in src/styles.css. This chat runs
- * on the root provider (the page's `recovery`, no catalog) with the runtime's `a2ui: {}`
- * (frontend/server.ts): without a catalog A2UI stays off. FINDINGS.md #8.
+ * A2UI demo. HARNESS: this chat runs under the page's provider (./app.config.ts, applied at the app
+ * root by src/main.ts) with the page's `fixedDefinitions` (./a2ui-definitions.ts) and the runtime's `a2ui: {}`
+ * (frontend/server.ts). The page never defines `productCatalog`; ./product-catalog.ts is the ADDED one.
+ * The snippets exactly as published, including the optional web components one (`AcmeBadge` and
+ * `PanelComponent` are never defined), are in frontend/doc-verbatim/a2ui/.
  * https://docs.copilotkit.ai/angular/ag2/generative-ui/a2ui
  */
 import { Component } from '@angular/core';

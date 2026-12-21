@@ -20,8 +20,9 @@ import { routes } from './app.routes';
  * server-side in frontend/server.ts.
  *
  * `a2ui.recovery` and `openGenerativeUI.sandboxFunctions` are the A2UI and
- * generative-UI guide options. No `a2ui.catalog` is set: the A2UI page's
- * `productCatalog` is never defined (doc-verbatim/a2ui/, FINDINGS.md #8).
+ * generative-UI guide options. The A2UI page's full provider (with its
+ * catalog, features/a2ui/app.config.ts) is applied by main.ts on its demo URL only, so
+ * the other pages' agents get no A2UI catalog in their context.
  */
 export const appConfig: ApplicationConfig = {
   providers: [

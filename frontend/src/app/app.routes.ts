@@ -34,9 +34,7 @@ export const routes: Routes = [
   { path: 'frontend-tools/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.FrontendToolsDemo) },
   { path: 'gen-ui-tool-based/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolBasedDemo) },
   { path: 'gen-ui-tool-rendering/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiToolRenderingDemo) },
-  // A2UI page: no route provider. The page's `a2ui: { catalog: productCatalog, recovery }` can't compile
-  // (productCatalog is never defined; verbatim in doc-verbatim/a2ui/, FINDINGS.md #8), so the route runs the
-  // root provider, which carries the page's `recovery` options and no catalog: what a reader gets.
+  // HARNESS: A2UI page provider (features/a2ui/app.config.ts) is applied at the root by src/main.ts on this URL.
   { path: 'a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.A2uiPageDemo) },
   { path: 'mcp-apps/demo', providers: mcpAppsConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.McpAppsDemo) },
   { path: 'open-generative-ui/demo', providers: openGenUiConfig.providers, loadComponent: () => import('./pages/demos-genui').then((m) => m.OpenGenerativeUiDemo) },
@@ -98,7 +96,7 @@ export const routes: Routes = [
       { path: 'frontend-tools', loadComponent: () => import('./pages/doc-view'), data: { title: 'Frontend Tools', docPath: 'frontend-tools', demo: '/frontend-tools/demo', sources: ['src/app/features/tools/tool-feature-model.ts', 'src/app/features/tools/frontend-tools-chat.component.ts'] } },
       { path: 'gen-ui-tool-based', loadComponent: () => import('./pages/doc-view'), data: { title: 'Components as Tools', docPath: 'generative-ui/tool-based', demo: '/gen-ui-tool-based/demo', sources: ['src/app/features/gen-ui-tool-based/incident-card.component.ts', 'src/app/features/gen-ui-tool-based/tool-based-chat.component.ts'] } },
       { path: 'gen-ui-tool-rendering', loadComponent: () => import('./pages/doc-view'), data: { title: 'Tool Call Rendering', docPath: 'generative-ui/tool-rendering', demo: '/gen-ui-tool-rendering/demo', sources: ['src/app/features/gen-ui-tool-rendering/weather-card.component.ts', 'src/app/features/gen-ui-tool-rendering/tool-rendering-chat.component.ts'] } },
-      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['doc-verbatim/a2ui/a2ui-definitions.ts', 'doc-verbatim/a2ui/app.config.ts', 'doc-verbatim/a2ui/a2ui-catalog.ts', 'src/styles.css', 'src/app/features/a2ui/a2ui-chat.component.ts'] } },
+      { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['src/app/features/a2ui/app.config.ts', 'src/app/features/a2ui/a2ui-definitions.ts', 'src/app/features/a2ui/product-catalog.ts', 'src/app/features/a2ui/a2ui-chat.component.ts', 'doc-verbatim/a2ui/a2ui-catalog.ts'] } },
       { path: 'mcp-apps', loadComponent: () => import('./pages/doc-view'), data: { title: 'MCP Apps', docPath: 'generative-ui/mcp-apps', demo: '/mcp-apps/demo', sources: ['src/app/features/mcp-apps/app.config.ts'] } },
       { path: 'open-generative-ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Open Generative UI', docPath: 'generative-ui/open-generative-ui', demo: '/open-generative-ui/demo', sources: ['src/app/features/open-generative-ui/app.config.ts'] } },
       // HARNESS: Components and surfaces pages (AG2 sidebar, docs.copilotkit.ai/ag2/..., Angular tab), code in frontend-genui/.

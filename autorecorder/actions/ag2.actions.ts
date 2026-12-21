@@ -306,7 +306,7 @@ export const runToolRenderingAction: PageActionHandler = async (page, config, _r
   finish(ctx, broken ? `The weather card's tool result is not weather: "${result.slice(0, 100)}" (/api/weather is never provided by the page, so fetch gets the app's index.html).` : undefined);
 };
 
-/** A2UI: ask for a catalog component; the route's basicCatalog (ADDED) must render an A2UI surface. */
+/** A2UI: ask for a catalog component and check that an A2UI surface renders in the chat. */
 export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   await settle(page, msgCount, ctx);

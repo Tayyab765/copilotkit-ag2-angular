@@ -255,9 +255,10 @@
     8
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
+    "Probes 2026-12-21: 2 of 2 pass, the flight card renders from the page's fixedDefinitions. ADDED: productCatalog and its components (frontend/src/app/features/a2ui/product-catalog.ts)."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
