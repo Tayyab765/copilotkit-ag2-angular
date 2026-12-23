@@ -1,6 +1,6 @@
 # Findings: CopilotKit docs, AG2 + Angular
 
-Open doc defects for https://docs.copilotkit.ai/angular/ag2 (Angular pages, plus the two framework-less Angular interrupt pages the HITL Overview links to), read from each page and built verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Nothing below has been probed in this harness yet: every page is `"probed": false` in `assignment.json`, and each **Expected:** line is what the page as published leads to, to be confirmed by the first probe run.
+Open doc defects for https://docs.copilotkit.ai/angular/ag2 (Angular pages, plus the two framework-less Angular interrupt pages the HITL Overview links to), read from each page and built verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Pages with `"probed": true` in `assignment.json` have been probed; for the others, each **Expected:** line is what the page as published leads to, to be confirmed by a probe.
 
 Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 (committed lockfiles) · `ag2[ag-ui,openai]` 1.4.0 (ag-ui-protocol 1.0.0), FastAPI / uvicorn, model gpt-6-luna · Node 26.7.0, npm 11, Python 3.13 (uv) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. Components and surfaces pages (`frontend-genui/`, AG2 sidebar, Angular tab): `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/client` 1.0.5, `@angular/core` 22.3.2, AG2 runtime `frontend-genui/ag2-server.ts`, docs read and probed 2026-12-08. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
@@ -8,8 +8,9 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 
 ### [Shared State](https://docs.copilotkit.ai/angular/ag2/shared-state)
 **#1 The agent never sees state written with `agent.setState`, and no AG2 code shows how it would.**
-- **Doc:** "Agent and application both read and write the value | `injectAgentStore` and `agent.setState`", with `WorkspaceComponent.setPriority()` calling `agent.setState({ ...current, priority })`. The page shows only the Angular side; no AG2 agent code reads the state.
-- **Expected:** after "Mark high priority" the workspace shows `Priority: high`, but asked for the current priority the agent can't report it: the default AG2 agent's prompt never includes the client state, and the page never shows how to make an AG2 agent read it.
+- **Doc:** "Click **Mark high priority**, then ask the agent for the current priority. It answers "high"." The page shows only the Angular side (`WorkspaceComponent`, `agent.setState({ ...current, priority })`); no AG2 agent code reads the state.
+- **Result:** the workspace shows `Priority: high`, but asked "What is the priority set to right now?" the agent answers "I can’t see a current priority setting from here. Which app or task are you asking about?" Probed 2026-12-23, 2 of 2 runs failed, no console or network errors (`@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.93.1, `@ag-ui/client` 1.0.7, `ag2` 1.4.4).
+- **Cause:** the run request does carry `state: {"priority":"high"}`. AG2's `AGUIStream` only copies it into the agent's context variables; it never adds it to the prompt, so the model can't see it unless the agent has a tool or prompt that reads those variables. The page doesn't say so or show one.
 
 ### [Sub-agents](https://docs.copilotkit.ai/angular/ag2/multi-agent/subagents)
 **#2 The delegation log can't be built in Angular from the page, and the agent imports modules no page shows.**

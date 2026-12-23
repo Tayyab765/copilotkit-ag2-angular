@@ -305,14 +305,15 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     1
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: the agent never sees state set with agent.setState; no AG2 code shows how to read it."
+    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: the agent never sees state set with agent.setState; no AG2 code shows how to read it.",
+    "Issue: the page says the agent answers \"high\" after Mark high priority; it says it can't see any priority. Probes 2026-12-23: 0 of 2 pass (latest packages, live doc unchanged). Was ✅ from the team doc: new break."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
